@@ -19,4 +19,14 @@ describe('AlimentacaoSaudavel', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should convert the entered value into a number when adding a food', () => {
+    component.alimento = 'Maçã';
+    component.valor = '2.5' as unknown as number;
+
+    component.addTabela();
+
+    expect(component.listaTabela[0].alimentoSaudavel).toBe('Maçã');
+    expect(component.listaTabela[0].valorAlimento).toBe(2.5);
+  });
 });

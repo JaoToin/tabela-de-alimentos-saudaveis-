@@ -1,35 +1,43 @@
 <div id="alimentos-e-valores">
 
-    <h3>CADASTOR DE ALIMENTOS SAUDÁVEIS E PREÇOS</h3>
+    <!-- Corrigido o erro de digitação de CADASTOR para CADASTRO -->
+    <h3>CADASTRO DE ALIMENTOS SAUDÁVEIS 👨‍⚕️</h3>
 
-    <form  id="cadastro">
-
-        <label for="alimentos">ALIMENTOS</label>
+    <form id="cadastro">
+        <label for="alimentos">ALIMENTOS 🫐</label>
         <input type="text" id="alimentos" name="alimentos" required placeholder="Digite o Seu Alimento" [(ngModel)]="alimento">
 
-
-        <label for="valor">VALOR</label>
-        <input type="text" id="valor" name="valor" required placeholder="Digite o Valor Do Seu Alimento" [(ngModel)]="valor">
+        <label for="valor">VALOR 💰</label>
+        <input type="number" id="valor" name="valor" required placeholder="Digite o Valor Do Seu Alimento" [(ngModel)]="valor">
 
         <button type="button" (click)="addTabela()">ADICIONAR ALIMENTO</button>
         <button type="reset" (click)="limparTudo()">LIMPAR LISTA DE ALIMENTOS</button>
     </form>
 
     <div id="tabela-de-alimentos">
-        @for(elem of listaTabela; track elem.idProduto){
-        <table class="tabela"> &nbsp;
-            <tr>
-              <th>NOME DO ALIMENTO</th>
-              <th>VALOR</th>
-            </tr>
-            <tr>
-              <td>{{elem.alimentoSaudavel}}</td>
-              <td>R$ {{elem.valorAlimento?.toFixed(2)?.replace('.' , ',')}}</td>
-            </tr>
-          </table>
-        } @empty {
-            <table class="tabela">NENHUM ALIMENTO CADASTRADO</table>
-        }
-          
+        <table class="tabela">
+            <!-- O cabeçalho fica fora do loop para não se repetir -->
+            <thead>
+                <tr>
+                    <th>NOME DO ALIMENTO</th>
+                    <th>VALOR</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                <!-- O loop repete apenas as linhas de dados (tr) -->
+                @for(elem of listaTabela; track elem.idProduto) {
+                    <tr>
+                        <td>{{elem.alimentoSaudavel}}</td>
+                        <td>R$ {{elem.valorAlimento?.toFixed(2)?.replace('.' , ',')}}</td>
+                    </tr>
+                } @empty {
+                    <tr>
+                        <!-- colspan="2" faz a mensagem ocupar as duas colunas -->
+                        <td colspan="2" style="text-align: center;">NENHUM ALIMENTO CADASTRADO</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
 </div>

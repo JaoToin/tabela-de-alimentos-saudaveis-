@@ -8,29 +8,28 @@ import { Tabela } from './tabela';
   templateUrl: './alimentacao-saudavel.html',
   styleUrl: './alimentacao-saudavel.css',
 })
-
 export class AlimentacaoSaudavel {
-  alimento? : string;
-  valor? : number;
-  listaTabela: Tabela[] = []
+  alimento?: string;
+  valor?: number | string; // Permitimos string temporariamente vinda do input
+  listaTabela: Tabela[] = [];
 
-  addTabela(){
+  addTabela() {
+    let tabela = new Tabela();
 
-    let  tabela = new Tabela();
+    tabela.idProduto = this.listaTabela.length + 1;
+    tabela.alimentoSaudavel = this.alimento;
+    
+    // Converte o valor digitado para número antes de salvar.
+    // Se estiver vazio ou inválido, salva como 0.
+    tabela.valorAlimento = Number(this.valor) || 0; 
 
-    tabela.idProduto = this.listaTabela.length + 1
-    tabela.alimentoSaudavel = this.alimento
-    tabela.valorAlimento = this.valor
+    this.listaTabela.push(tabela);
 
-    this.listaTabela.push(tabela)
-
-    this.alimento = ''
-    this.valor = 0.0
+    this.alimento = '';
+    this.valor = ''; // Limpamos o input
   }
 
-  limparTudo(){
-    this.listaTabela = []
+  limparTudo() {
+    this.listaTabela = [];
   }
-
-
 }
