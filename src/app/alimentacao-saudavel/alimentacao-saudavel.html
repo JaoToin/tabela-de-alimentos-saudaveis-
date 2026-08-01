@@ -1,0 +1,35 @@
+<div id="alimentos-e-valores">
+
+    <h3>CADASTOR DE ALIMENTOS SAUDÁVEIS E PREÇOS</h3>
+
+    <form  id="cadastro">
+
+        <label for="alimentos">ALIMENTOS</label>
+        <input type="text" id="alimentos" name="alimentos" required placeholder="Digite o Seu Alimento" [(ngModel)]="alimento">
+
+
+        <label for="valor">VALOR</label>
+        <input type="text" id="valor" name="valor" required placeholder="Digite o Valor Do Seu Alimento" [(ngModel)]="valor">
+
+        <button type="button" (click)="addTabela()">ADICIONAR ALIMENTO</button>
+        <button type="reset" (click)="limparTudo()">LIMPAR LISTA DE ALIMENTOS</button>
+    </form>
+
+    <div id="tabela-de-alimentos">
+        @for(elem of listaTabela; track elem.idProduto){
+        <table class="tabela"> &nbsp;
+            <tr>
+              <th>NOME DO ALIMENTO</th>
+              <th>VALOR</th>
+            </tr>
+            <tr>
+              <td>{{elem.alimentoSaudavel}}</td>
+              <td>R$ {{elem.valorAlimento?.toFixed(2)?.replace('.' , ',')}}</td>
+            </tr>
+          </table>
+        } @empty {
+            <table class="tabela">NENHUM ALIMENTO CADASTRADO</table>
+        }
+          
+    </div>
+</div>
