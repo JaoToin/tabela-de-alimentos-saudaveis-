@@ -11,6 +11,7 @@ import { Tabela } from './tabela';
 export class AlimentacaoSaudavel {
   alimento?: string;
   valor?: number | string; // Permitimos string temporariamente vinda do input
+  descricaoProduto? : string;
   listaTabela: Tabela[] = [];
 
   addTabela() {
@@ -18,6 +19,7 @@ export class AlimentacaoSaudavel {
 
     tabela.idProduto = this.listaTabela.length + 1;
     tabela.alimentoSaudavel = this.alimento;
+    tabela.descricao = this.descricaoProduto;
     
     // Converte o valor digitado para número antes de salvar.
     // Se estiver vazio ou inválido, salva como 0.
@@ -27,6 +29,7 @@ export class AlimentacaoSaudavel {
 
     this.alimento = '';
     this.valor = ''; // Limpamos o input
+    this.descricaoProduto = '';
   }
 
   limparTudo() {

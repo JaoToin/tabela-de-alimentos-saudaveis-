@@ -88,7 +88,7 @@
 }
 
 #cadastro button[type="button"]:hover {
-    background-color: #256628;
+    background-color: #00ff0d;
     transform: translateY(-1px);
 }
 
@@ -106,8 +106,10 @@
 }
 
 #cadastro button[type="reset"]:hover {
-    background-color: #3E2723;
-    color: #FBC02D;
+    background-color: #FBC02D;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+
 }
 
 /* =========================================
@@ -162,6 +164,11 @@
     background-color: #FFFFFF;
 }
 
+.tabela tr{
+    text-transform: uppercase;
+
+}
+
 /* =========================================
    RESPONSIVIDADE (CELULARES E TABLETS)
    ========================================= */
@@ -176,3 +183,4 @@
         margin: 10px;
     }
 }
+

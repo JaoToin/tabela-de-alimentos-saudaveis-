@@ -7,6 +7,9 @@
         <label for="alimentos">ALIMENTOS 🫐</label>
         <input type="text" id="alimentos" name="alimentos" required placeholder="Digite o Seu Alimento" [(ngModel)]="alimento">
 
+        <label for="descricao">DESCRIÇÃO</label>
+        <input type="text" id="descricao" name="descricao" required placeholder="EX: 1K" [(ngModel)]="descricaoProduto">
+
         <label for="valor">VALOR 💰</label>
         <input type="number" id="valor" name="valor" required placeholder="Digite o Valor Do Seu Alimento" [(ngModel)]="valor">
 
@@ -20,6 +23,7 @@
             <thead>
                 <tr>
                     <th>NOME DO ALIMENTO</th>
+                    <th>DESCRIÇÃO</th>
                     <th>VALOR</th>
                 </tr>
             </thead>
@@ -29,6 +33,7 @@
                 @for(elem of listaTabela; track elem.idProduto) {
                     <tr>
                         <td>{{elem.alimentoSaudavel}}</td>
+                        <td>{{elem.descricao}}</td>
                         <td>R$ {{elem.valorAlimento?.toFixed(2)?.replace('.' , ',')}}</td>
                     </tr>
                 } @empty {
