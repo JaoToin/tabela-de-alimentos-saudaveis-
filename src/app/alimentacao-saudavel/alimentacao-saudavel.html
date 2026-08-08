@@ -25,9 +25,11 @@
                     <th>NOME DO ALIMENTO</th>
                     <th>DESCRIÇÃO</th>
                     <th>VALOR</th>
+                    <th></th>
+                    <th></th>
                 </tr>
             </thead>
-            
+
             <tbody>
                 <!-- O loop repete apenas as linhas de dados (tr) -->
                 @for(elem of listaTabela; track elem.idProduto) {
@@ -35,7 +37,9 @@
                         <td>{{elem.alimentoSaudavel}}</td>
                         <td>{{elem.descricao}}</td>
                         <td>R$ {{elem.valorAlimento?.toFixed(2)?.replace('.' , ',')}}</td>
-                    </tr>
+                        <td (click)="prepararEdicao(elem)" id="editar">Editar</td>
+                        <td (click)="elem.idProduto && remover(elem.idProduto)" id="remocao">X</td>
+                      </tr>
                 } @empty {
                     <tr>
                         <!-- colspan="2" faz a mensagem ocupar as duas colunas -->

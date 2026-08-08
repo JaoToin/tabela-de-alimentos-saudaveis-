@@ -1,6 +1,11 @@
 /* =========================================
    ESTRUTURA PRINCIPAL (GRID 2 COLUNAS)
    ========================================= */
+
+   body{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+   }
 #alimentos-e-valores {
     background-color: #F9FBF7;
     border: 2px solid #4E342E; /* Tom Castanha */
@@ -14,7 +19,7 @@
     /* Configuração do Grid para duas colunas */
     display: grid;
     grid-template-columns: 320px 1fr; /* Coluna do form fixa em 320px, tabela ocupa o resto */
-    grid-template-areas: 
+    grid-template-areas:
         "titulo titulo"
         "formulario tabela";
     gap: 24px;
@@ -169,13 +174,35 @@
 
 }
 
+#editar{
+  background-color: #0f268a;
+
+  color: #FFFFFF;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+
+}
+#editar:hover, #remocao:hover{
+  transform: translateY(-2px);
+      box-shadow: 0 0 0 10px rgba(46, 125, 50, 0.15);
+
+}
+
+#remocao{
+  color: #FFFFFF;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1.2em;
+  background-color: red;
+  text-align: center;
+}
+
 /* =========================================
    RESPONSIVIDADE (CELULARES E TABLETS)
    ========================================= */
 @media (max-width: 820px) {
     #alimentos-e-valores {
         grid-template-columns: 1fr; /* Volta para 1 coluna em telas menores */
-        grid-template-areas: 
+        grid-template-areas:
             "titulo"
             "formulario"
             "tabela";
